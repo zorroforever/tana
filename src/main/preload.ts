@@ -1,11 +1,17 @@
 import { contextBridge, ipcRenderer } from 'electron';
 import type { AddJournalEntryInput, JournalDay, JournalSummary } from '../shared/journalTypes';
+import type { AppConfig } from '../shared/configTypes';
+
+// 第一时间输出日志，确认 preload 脚本被执行
+console.log('[preload] ========== PRELOAD SCRIPT STARTED ==========');
+console.log('[preload] process.contextIsolated:', process.contextIsolated);
 
 // 由于开启 sandbox 后 preload 无法访问相对模块，这里内联 IPC 渠道常量。
 const IPC_CHANNELS = {
   WILL_SHOW: 'app:will-show',
   WILL_HIDE: 'app:will-hide',
   HIDE_ACK: 'app:hide-ack',
+  GET_CONFIG: 'config:get',
   JOURNAL_ADD_ENTRY: 'journal:add-entry',
   JOURNAL_GET_DAY: 'journal:get-day',
   JOURNAL_LIST_DAYS: 'journal:list-days',
@@ -46,6 +52,12 @@ const electronAPI = {
    * 这通常在执行完隐藏动画后调用。
    */
   notifyHideReady: () => ipcRenderer.send(IPC_CHANNELS.HIDE_ACK),
+
+  /**
+   * 获取应用配置。
+   * @returns {Promise<AppConfig>}
+   */
+  getConfig: (): Promise<AppConfig> => ipcRenderer.invoke(IPC_CHANNELS.GET_CONFIG),
 
   /**
    * 写入一条日志记录。
@@ -100,4 +112,12 @@ declare global {
 }
 
 // 将API安全地暴露给渲染进程
-contextBridge.exposeInMainWorld('electronAPI', electronAPI);
+// 根据 contextIsolation 的状态选择不同的方式
+if (process.contextIsolated) {
+  contextBridge.exposeInMainWorld('electronAPI', electronAPI);
+  console.log('[preload] electronAPI 已通过 contextBridge 暴露');
+} else {
+  // contextIsolation 为 false 时，直接挂载到 global（在 preload 中等同于渲染进程的 window）
+  (global as any).electronAPI = electronAPI;
+  console.log('[preload] electronAPI 已直接挂载');
+}

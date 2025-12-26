@@ -7,11 +7,16 @@ import {
   setJournalSummary,
 } from './services/journalStore';
 import { createJournalReportWindow } from './windowManager';
+import { loadAppConfig } from './config';
 
 /**
  * 注册所有的 IPC 事件处理程序。
  */
 export function registerIpcHandlers(): void {
+  ipcMain.handle(IPC_CHANNELS.GET_CONFIG, async () => {
+    return loadAppConfig();
+  });
+
   ipcMain.handle(IPC_CHANNELS.JOURNAL_ADD_ENTRY, async (_event, input) => {
     return appendJournalEntry(input);
   });

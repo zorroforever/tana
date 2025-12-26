@@ -42,6 +42,10 @@ export function createMainWindow(isQuitting: () => boolean): BrowserWindow {
       ? resolveAssetPath('icons', 'logo.ico')
       : resolveAssetPath('icons', 'logo.png');
 
+  const preloadPath = join(__dirname, 'preload.js');
+  console.log('[windowManager] preload 路径:', preloadPath);
+  console.log('[windowManager] __dirname:', __dirname);
+
   mainWindow = new BrowserWindow({
     width: windowSize.width,
     height: windowSize.height,
@@ -56,7 +60,9 @@ export function createMainWindow(isQuitting: () => boolean): BrowserWindow {
     alwaysOnTop: true,
     icon: windowIcon,
     webPreferences: {
-      preload: join(__dirname, 'preload.js'),
+      preload: preloadPath,
+      contextIsolation: false, // 暂时禁用以测试
+      nodeIntegration: false,
       backgroundThrottling: false,
     },
   });
@@ -109,6 +115,8 @@ export function createJournalInputWindow(): BrowserWindow {
     show: false,
     webPreferences: {
       preload: join(__dirname, 'preload.js'),
+      contextIsolation: false,
+      nodeIntegration: false,
     },
   });
 
@@ -152,6 +160,8 @@ export function createJournalReportWindow(): BrowserWindow {
     show: false,
     webPreferences: {
       preload: join(__dirname, 'preload.js'),
+      contextIsolation: false,
+      nodeIntegration: false,
     },
   });
 

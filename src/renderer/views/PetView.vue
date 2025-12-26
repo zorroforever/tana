@@ -11,6 +11,12 @@ const isEntering = ref(false);
 usePixiPet(pixiContainer);
 
 onMounted(() => {
+  // 检查 electronAPI 是否可用
+  if (!window.electronAPI) {
+    console.warn('[PetView] window.electronAPI 不可用');
+    return;
+  }
+
   // 监听主进程的窗口显示/隐藏事件
   const offShow = window.electronAPI.onAppWillShow(() => {
     isExiting.value = false;

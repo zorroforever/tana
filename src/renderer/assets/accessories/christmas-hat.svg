@@ -1,0 +1,16 @@
+<svg width="240" height="180" xmlns="http://www.w3.org/2000/svg">
+  <!-- 圣诞帽主体（红色） -->
+  <path d="M 120 20 L 50 120 L 190 120 Z" fill="#E31E24" stroke="#A01218" stroke-width="2"/>
+  
+  <!-- 帽子底部白边 -->
+  <ellipse cx="120" cy="120" rx="75" ry="12" fill="#FFFFFF"/>
+  <path d="M 45 120 Q 50 130 60 128 Q 70 126 80 130 Q 90 134 100 130 Q 110 126 120 130 Q 130 134 140 130 Q 150 126 160 130 Q 170 134 180 128 Q 190 126 195 120" 
+        fill="#FFFFFF" stroke="#E8E8E8" stroke-width="1"/>
+  
+  <!-- 帽子顶部白球 -->
+  <circle cx="120" cy="20" r="18" fill="#FFFFFF" stroke="#E8E8E8" stroke-width="2"/>
+  
+  <!-- 阴影效果 -->
+  <path d="M 120 20 L 120 120" stroke="#A01218" stroke-width="1" opacity="0.3"/>
+  <ellipse cx="100" cy="60" rx="15" ry="25" fill="#A01218" opacity="0.2"/>
+</svg>

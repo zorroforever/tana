@@ -10,6 +10,9 @@ export const IPC_CHANNELS = {
   WILL_HIDE: 'app:will-hide',
   HIDE_ACK: 'app:hide-ack',
 
+  // Config
+  GET_CONFIG: 'config:get',
+
   // Journal
   JOURNAL_ADD_ENTRY: 'journal:add-entry',
   JOURNAL_GET_DAY: 'journal:get-day',

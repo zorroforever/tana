@@ -33,6 +33,24 @@ export interface ReminderMessage {
 
 export interface PetWindowConfig {
   scale: number; // 应用于基础窗口尺寸的缩放因子。
+  accessories?: PetAccessoriesConfig; // 宠物装饰配置。
+}
+
+export interface PetAccessoriesConfig {
+  enabled: boolean; // 是否启用节日装饰。
+  festivals: FestivalAccessory[]; // 节日装饰列表。
+}
+
+export interface FestivalAccessory {
+  id: string; // 节日唯一标识符。
+  name: string; // 节日名称。
+  startDate: string; // 开始日期，格式 MM-DD。
+  endDate: string; // 结束日期，格式 MM-DD。
+  assetPath: string; // 装饰资源路径（相对于 assets 目录）。
+  position?: { x: number; y: number }; // 装饰相对位置偏移。
+  scale?: number; // 装饰缩放比例。
+  rotation?: number; // 旋转角度（弧度），正数为顺时针。
+  zIndex?: number; // 渲染层级，默认在史莱姆之上。
 }
 
 export interface NotificationConfig {
